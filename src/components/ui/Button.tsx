@@ -1,0 +1,67 @@
+import Link from "next/link";
+import * as React from "react";
+import { cn } from "../../utils/classNames";
+
+type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonSize = "sm" | "md" | "lg";
+
+export type ButtonProps = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+} & (
+  | (Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
+      as?: "button";
+      href?: undefined;
+    })
+  | (Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "className"> & {
+      as?: "a";
+      href: string;
+    })
+);
+
+const variantStyles: Record<ButtonVariant, string> = {
+  primary:
+    "bg-gradient-to-r from-cyan-400/30 via-fuchsia-400/30 to-indigo-400/30 border border-white/10 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_10px_30px_-15px_rgba(99,102,241,0.35)] hover:from-cyan-400/40 hover:via-fuchsia-400/40 hover:to-indigo-400/40",
+  secondary:
+    "bg-white/5 border border-white/10 text-white hover:bg-white/10",
+  ghost:
+    "bg-transparent border border-white/10 text-white hover:bg-white/5",
+};
+
+const sizeStyles: Record<ButtonSize, string> = {
+  sm: "h-10 px-4 text-sm rounded-xl",
+  md: "h-12 px-5 text-sm rounded-2xl",
+  lg: "h-14 px-6 text-base rounded-2xl",
+};
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  className,
+  href,
+  target,
+  rel,
+  ...props
+}: ButtonProps) {
+  const base =
+    "inline-flex items-center justify-center gap-2 font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/40 focus-visible:ring-offset-0 disabled:opacity-60 disabled:pointer-events-none backdrop-blur";
+
+  const cls = cn(base, variantStyles[variant], sizeStyles[size], className);
+
+  if (href) {
+    return (
+      <Link href={href} className={cls} target={target} rel={rel}>
+        {props.children}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={cls} {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)} />
+  );
+}
+
