@@ -4,8 +4,14 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Code2, Sparkles, Cpu } from "lucide-react";
 
-import { skills, skillTechIcons } from "../data/portfolioData";
+import { skills } from "../data/skills";
+import { skillTechIcons } from "../data/skillTechIcons";
+
+
 import { Card } from "../components/ui/Card";
+import { SkillCard } from "../components/cards/SkillCard";
+
+
 import { SectionTitle } from "../components/ui/SectionTitle";
 import { Reveal } from "../components/sections/Reveal";
 
@@ -22,37 +28,34 @@ const iconForKey = (key: string) => {
   }
 };
 
+
 export function SkillsSection() {
   return (
     <section id="skills" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-10">
-          <SectionTitle eyebrow="Skills" title="Tech stack with premium UX" />
+          <div className="flex flex-col gap-10">
+          <SectionTitle eyebrow="Skills" title="My Skills" />
+
 
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {skills.map((group, idx) => (
-                <Reveal key={group.title} delay={0.06 * idx}>
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                  >
-                    <Card className="h-full p-5 sm:p-6">
-                      <div className="text-white/90 font-semibold">{group.title}</div>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {group.items.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-2xl border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/75"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </Card>
-                  </motion.div>
-                </Reveal>
-              ))}
+            <div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {skills.map((skill, idx) => (
+
+                  <Reveal key={skill.name} delay={0.04 * idx}>
+
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                    >
+                      {/* Use SkillCard for dynamic rendering */}
+                      <SkillCard skill={skill} />
+
+                    </motion.div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
 
             <div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import { navItems } from "../data/portfolioData";
+import { navItems, portfolioProfile } from "../data/portfolioData";
 import { Button } from "../components/ui/Button";
 
 export function FooterSection() {
@@ -16,7 +16,7 @@ export function FooterSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="text-sm text-white/70">© {year} Your Name. Crafted with premium glass UI.</div>
+            <div className="text-sm text-white/70">© {year} {portfolioProfile.name}. {portfolioProfile.footerTagline}</div>
             <div className="mt-2 flex flex-wrap gap-3 text-xs text-white/50">
               {navItems.map((i) => (
                 <Link key={i.href} href={i.href} className="hover:text-white/80 transition">

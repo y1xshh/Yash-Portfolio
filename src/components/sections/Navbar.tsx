@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 import { navItems } from "../../data/portfolioData";
+
 import { cn } from "../../utils/classNames";
 import { Button } from "../ui/Button";
 
@@ -24,10 +25,19 @@ function useActiveSection(sectionIds: string[]) {
       (entries) => {
         const visible = entries
           .filter((e) => e.isIntersecting)
-          .sort((a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0));
-        if (visible[0]?.target?.id) setActive(visible[0].target.id);
+          .sort(
+            (a, b) =>
+              (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0)
+          );
+
+        if (visible[0]?.target?.id) {
+          setActive(visible[0].target.id);
+        }
       },
-      { root: null, threshold: [0.25, 0.5, 0.75] }
+      {
+        root: null,
+        threshold: [0.25, 0.5, 0.75],
+      }
     );
 
     for (const el of elements) observer.observe(el);
@@ -41,11 +51,12 @@ function useActiveSection(sectionIds: string[]) {
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
-  const active = useActiveSection(navItems.map((x) => x.href.replace("#", "")));
+
+  const active = useActiveSection(
+    navItems.map((x) => x.href.replace("#", ""))
+  );
 
   React.useEffect(() => {
-    // Close the mobile menu when active section changes.
-    // Use a microtask to avoid sync state updates flagged by eslint.
     queueMicrotask(() => setOpen(false));
   }, [active]);
 
@@ -64,26 +75,36 @@ export function Navbar() {
           )}
         >
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+            {/* Logo */}
             <Link
               href="#top"
               className="group inline-flex items-center gap-3"
               onClick={() => setOpen(false)}
             >
-              <div className="relative h-9 w-9 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-400/25 via-fuchsia-400/20 to-indigo-400/25">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(34,211,238,0.6),transparent_55%),radial-gradient(circle_at_70%_60%,rgba(217,70,239,0.45),transparent_55%)]" />
-              </div>
-              <div className="hidden sm:block">
-                <div className="text-sm font-semibold tracking-tight text-white">
-                  Premium<span className="text-cyan-200/80">UI</span>
+              <div className="relative h-10 w-10 overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/20 via-fuchsia-400/20 to-indigo-400/20">
+                <div className="absolute inset-0 flex items-center justify-center text-sm font-bold text-cyan-300">
+                  YS
                 </div>
-                <div className="text-[11px] text-white/60">Minimal • Futuristic</div>
+              </div>
+
+              <div className="hidden sm:block">
+                <div className="text-xl font-bold tracking-wide">
+                  <span className="text-white">Yash</span>{" "}
+                  <span className="text-cyan-300">Sen</span>
+                </div>
+
+                <div className="text-[11px] uppercase tracking-[0.25em] text-white/50">
+                  Backend Engineer
+                </div>
               </div>
             </Link>
 
+            {/* Desktop Nav */}
             <nav className="hidden items-center gap-1 md:flex">
               {navItems.map((item) => {
                 const id = item.href.replace("#", "");
                 const isActive = active === id;
+
                 return (
                   <Link
                     key={item.href}
@@ -102,6 +123,7 @@ export function Navbar() {
               })}
             </nav>
 
+            {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <Button
                 variant="secondary"
@@ -112,15 +134,21 @@ export function Navbar() {
               </Button>
             </div>
 
+            {/* Mobile Menu Button */}
             <button
               className="md:hidden inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-2 text-white/90"
               aria-label="Open menu"
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
 
+          {/* Mobile Nav */}
           {open ? (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
@@ -133,6 +161,7 @@ export function Navbar() {
                 {navItems.map((item) => {
                   const id = item.href.replace("#", "");
                   const isActive = active === id;
+
                   return (
                     <Link
                       key={item.href}
@@ -149,8 +178,13 @@ export function Navbar() {
                     </Link>
                   );
                 })}
+
                 <div className="pt-2">
-                  <Button variant="secondary" href="#contact" className="w-full">
+                  <Button
+                    variant="secondary"
+                    href="#contact"
+                    className="w-full"
+                  >
                     Let’s Talk
                   </Button>
                 </div>
@@ -162,4 +196,3 @@ export function Navbar() {
     </motion.header>
   );
 }
-

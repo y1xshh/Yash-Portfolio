@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio",
-  description: "Modern premium personal portfolio UI with glassmorphism and framer motion.",
+  title: "Yash Sen - Portfolio",
+  description: "Modern personal portfolio of Yash Sen, Backend-Focused Full Stack Developer.",
 };
 
 export default function RootLayout({

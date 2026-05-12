@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 
-import { aboutCards } from "../data/portfolioData";
+import { aboutCards, aboutMetaCards } from "../data/portfolioData";
 import { Card } from "../components/ui/Card";
 import { SectionTitle } from "../components/ui/SectionTitle";
 import { Reveal } from "../components/sections/Reveal";
@@ -14,21 +14,14 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
-            <SectionTitle eyebrow="About" title="Crafted for premium feel" />
+            <SectionTitle eyebrow="About" title="About Me" />
             <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
-              I build modern, high-performance interfaces with a design-system mindset.
-              The goal is simple: make your product feel fast, premium, and trustworthy—
-              across every device.
+              As a Backend-Focused Full Stack Developer, I specialize in building scalable systems, clean APIs, and modern web applications with a focus on performance, security, and maintainability.
             </p>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              {[
-                { label: "Experience", value: "UI Engineering" },
-                { label: "Focus", value: "Responsiveness + Motion" },
-                { label: "Style", value: "Glassmorphism UI" },
-                { label: "Quality", value: "Reusable Architecture" },
-              ].map((x) => (
-                <Reveal key={x.label} delay={0.06}>
+              {aboutMetaCards.map((x, idx) => (
+                <Reveal key={x.label} delay={0.06 * idx}>
                   <motion.div
                     whileHover={{ y: -3 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}

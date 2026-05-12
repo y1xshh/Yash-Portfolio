@@ -17,55 +17,78 @@ export function HeroSection() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2">
+          {/* LEFT CONTENT */}
           <div className="relative">
             <Reveal>
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur"
               >
-                <span className="h-2 w-2 rounded-full bg-cyan-300/90 shadow-[0_0_18px_rgba(34,211,238,0.7)]" />
+                <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.7)]" />
+
                 <span className="text-xs font-medium text-white/70">
-                  Available for premium UI projects
+                  Available for Freelance & Full-Time Roles
                 </span>
               </motion.div>
             </Reveal>
 
+            {/* HEADING */}
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-fuchsia-200 to-indigo-200">premium</span> 
-                experiences with modern UI engineering.
+              <h1 className="mt-6 max-w-2xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                Hi, I&apos;m{" "}
+                <span className="bg-gradient-to-r from-cyan-300 to-fuchsia-300 bg-clip-text text-transparent">
+                  Yash Sen
+                </span>
               </h1>
             </Reveal>
 
+            {/* SUBHEADING */}
             <Reveal delay={0.16}>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-                {portfolioProfile.subtitle}
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+                Backend-Focused Full Stack Developer passionate about
+                scalable systems, clean APIs, and modern web applications.
               </p>
             </Reveal>
 
+            {/* CTA BUTTONS */}
             <Reveal delay={0.22}>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button href="#projects" variant="primary">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button href="/resume.pdf" variant="primary">
+                  Download Resume
+                </Button>
+
+                <Button href="#projects" variant="secondary">
                   View Projects
                 </Button>
+
                 <Button href="#contact" variant="ghost">
-                  Contact
+                  Contact Me
                 </Button>
               </div>
             </Reveal>
 
+            {/* SKILL BADGES */}
             <Reveal delay={0.28}>
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                {["Glass UI", "Motion", "Responsive"].map((t) => (
+              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                {[
+                  "REST APIs",
+                  "System Design",
+                  "Database Architecture",
+                  "Full Stack Development",
+                ].map((skill) => (
                   <div
-                    key={t}
-                    className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur"
+                    key={skill}
+                    className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur transition-all duration-300 hover:border-cyan-300/30 hover:bg-white/10"
                   >
-                    <div className="text-sm font-semibold text-white">{t}</div>
-                    <div className="mt-1 text-xs text-white/60">
-                      Crafted for a premium feel
+                    <div className="text-sm font-semibold text-white">
+                      {skill}
+                    </div>
+
+                    <div className="mt-2 text-xs leading-relaxed text-white/60">
+                      Building scalable, maintainable, and production-ready
+                      applications with modern technologies.
                     </div>
                   </div>
                 ))}
@@ -73,6 +96,7 @@ export function HeroSection() {
             </Reveal>
           </div>
 
+          {/* RIGHT IMAGE */}
           <Reveal className="relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
@@ -81,23 +105,21 @@ export function HeroSection() {
               className="relative mx-auto h-[320px] w-[320px] sm:h-[380px] sm:w-[380px] lg:h-[420px] lg:w-[420px]"
             >
               <div className="absolute inset-0 rounded-[42px] border border-white/10 bg-white/5 backdrop-blur-xl" />
+
               <div className="absolute inset-0 rounded-[42px] bg-[radial-gradient(circle_at_30%_20%,rgba(34,211,238,0.35),transparent_55%),radial-gradient(circle_at_70%_60%,rgba(217,70,239,0.28),transparent_55%)]" />
+
               <div className="absolute inset-[18px] rounded-[34px] border border-white/10 bg-black/25" />
 
+              {/* PROFILE IMAGE */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative h-[170px] w-[170px] sm:h-[200px] sm:w-[200px]">
-                  <div className="absolute inset-0 rounded-full border border-white/15 bg-gradient-to-br from-cyan-300/20 via-fuchsia-300/15 to-indigo-300/20" />
-                  <div className="absolute inset-[10px] rounded-full bg-black/30" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Image
-                      src="/file.svg"
-                      alt="Profile placeholder"
-                      width={96}
-                      height={96}
-                      className="opacity-90"
-                      priority
-                    />
-                  </div>
+                <div className="relative h-[220px] w-[220px] overflow-hidden rounded-full border border-white/10 bg-black/30 shadow-2xl">
+                  <Image
+                    src="/profile.png"
+                    alt="Yash Sen"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
                 </div>
               </div>
 
@@ -111,4 +133,3 @@ export function HeroSection() {
     </section>
   );
 }
-
