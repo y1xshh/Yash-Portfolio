@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
-import { navItems } from "../../data/portfolioData";
+import { navItems, profile } from "../../data/portfolioData";
 
 import { cn } from "../../utils/classNames";
 import { Button } from "../ui/Button";
@@ -51,6 +51,12 @@ function useActiveSection(sectionIds: string[]) {
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
+  const initials = profile.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   const active = useActiveSection(
     navItems.map((x) => x.href.replace("#", ""))
@@ -83,18 +89,17 @@ export function Navbar() {
             >
               <div className="relative h-10 w-10 overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/20 via-fuchsia-400/20 to-indigo-400/20">
                 <div className="absolute inset-0 flex items-center justify-center text-sm font-bold text-cyan-300">
-                  YS
+                  {initials}
                 </div>
               </div>
 
               <div className="hidden sm:block">
                 <div className="text-xl font-bold tracking-wide">
-                  <span className="text-white">Yash</span>{" "}
-                  <span className="text-cyan-300">Sen</span>
+                  <span className="text-white">{profile.name}</span>
                 </div>
 
-                <div className="text-[11px] uppercase tracking-[0.25em] text-white/50">
-                  Backend Engineer
+                <div className="max-w-[260px] truncate text-[11px] uppercase tracking-[0.14em] text-white/50">
+                  {profile.title}
                 </div>
               </div>
             </Link>

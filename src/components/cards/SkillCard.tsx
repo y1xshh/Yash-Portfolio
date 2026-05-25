@@ -6,9 +6,12 @@ import { motion } from "framer-motion";
 import { Card } from "../ui/Card";
 import { hoverLift } from "../../lib/motion";
 
-import type { Skill } from "../../data/skills";
+type SkillCardValue = {
+  name: string;
+  description?: string;
+};
 
-export function SkillCard({ skill }: { skill: Skill }) {
+export function SkillCard({ skill }: { skill: SkillCardValue }) {
   return (
     <motion.div
       initial="rest"

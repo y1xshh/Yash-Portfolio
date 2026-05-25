@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 
@@ -91,10 +92,12 @@ export default function FeaturedProject() {
           {/* Right Side */}
           <div className="relative">
             <div className="rounded-3xl border border-zinc-800 overflow-hidden bg-zinc-900">
-              <img
+              <Image
                 src="/projects/university-management.png"
                 alt="University Management System"
-                className="w-full h-full object-cover"
+                width={960}
+                height={640}
+                className="h-full w-full object-cover"
               />
             </div>
           </div>

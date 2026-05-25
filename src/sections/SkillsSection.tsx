@@ -9,7 +9,6 @@ import { skillTechIcons } from "../data/skillTechIcons";
 
 
 import { Card } from "../components/ui/Card";
-import { SkillCard } from "../components/cards/SkillCard";
 
 
 import { SectionTitle } from "../components/ui/SectionTitle";
@@ -40,18 +39,29 @@ export function SkillsSection() {
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                {skills.map((skill, idx) => (
-
-                  <Reveal key={skill.name} delay={0.04 * idx}>
+              <div className="grid gap-4">
+                {skills.map((skillGroup, idx) => (
+                  <Reveal key={skillGroup.category} delay={0.04 * idx}>
 
                     <motion.div
                       whileHover={{ y: -4 }}
                       transition={{ type: "spring", stiffness: 320, damping: 20 }}
                     >
-                      {/* Use SkillCard for dynamic rendering */}
-                      <SkillCard skill={skill} />
-
+                      <Card className="p-5 sm:p-6">
+                        <div className="text-white/90 font-semibold">
+                          {skillGroup.category}
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {skillGroup.items.map((skill) => (
+                            <span
+                              key={skill}
+                              className="rounded-2xl border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/75"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </Card>
                     </motion.div>
                   </Reveal>
                 ))}

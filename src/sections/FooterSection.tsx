@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import { navItems, portfolioProfile } from "../data/portfolioData";
+import { navItems, portfolioProfile, socials } from "../data/portfolioData";
 import { Button } from "../components/ui/Button";
 
 export function FooterSection() {
@@ -21,6 +21,20 @@ export function FooterSection() {
               {navItems.map((i) => (
                 <Link key={i.href} href={i.href} className="hover:text-white/80 transition">
                   {i.label}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/55">
+              {socials.map((social) => (
+                <Link
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white/80 transition"
+                >
+                  {social.name}
+                  <ArrowUpRight className="h-3 w-3" />
                 </Link>
               ))}
             </div>

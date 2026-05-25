@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 export type PortfolioPersonal = {
   name: string;
   role: string;
@@ -7,12 +9,14 @@ export type PortfolioPersonal = {
 };
 
 export const personal: PortfolioPersonal = {
-  name: "Yash Sen",
-  role: "Backend-Focused Full Stack Developer",
+  name: profile.name,
+  role: profile.title,
   subtitle:
     "I build scalable backend systems, REST APIs, and modern full stack applications with clean architecture, secure authentication, and optimized database design.",
 
-  availabilityLabel: "Open to Backend & Full Stack Opportunities",
+  availabilityLabel: profile.available
+    ? "Open to Backend & Full Stack Opportunities"
+    : "Currently unavailable",
 
   footerTagline:
     "Focused on building scalable systems, clean APIs, and production-ready applications.",

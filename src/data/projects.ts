@@ -3,58 +3,37 @@ export type Project = {
   title: string;
   description: string;
   tech: string[];
-  images?: {
-    cover?: string;
-  };
   github: string;
   live: string;
+  image: string;
+  featured: boolean;
   featuredTag?: string;
 };
 
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Visit Tracking System",
+    title: "AI Portfolio",
     description:
-      "Backend-led tracking system with role-based authentication, query optimization, and REST API services.",
-    tech: ["Node.js", "Express.js", "SQL"],
-    images: { cover: "/projects/sis.png" },
-    github: "https://github.com/yashsen",
-    live: "",
-    featuredTag: "Backend Lead",
+      "Cinematic AI powered portfolio with voice interaction and animated avatar.",
+    tech: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+    github: "https://github.com/yourname/ai-portfolio",
+    live: "https://yourportfolio.com",
+    image: "/projects/portfolio.png",
+    featured: true,
+    featuredTag: "Featured build",
   },
   {
     id: 2,
-    title: "Production Management System",
+    title: "University ERP",
     description:
-      "Workflow and inventory management backend that improves efficiency through structured data flows.",
-    tech: ["Node.js", "Express.js", "SQL"],
-    images: { cover: "/projects/ai.png" },
-    github: "https://github.com/yashsen",
+      "Large scale university management system with SIS workflow.",
+    tech: ["React", ".NET", "SQL Server"],
+    github: "",
     live: "",
-    featuredTag: "Backend Contributor",
-  },
-  {
-    id: 3,
-    title: "CRM System",
-    description:
-      "Learning project focused on CRUD operations, database design, and scalable backend architecture.",
-    tech: ["JavaScript", "Node.js", "SQL"],
-    images: { cover: "/projects/ecommerce.png" },
-    github: "https://github.com/yashsen",
-    live: "",
-    featuredTag: "Learning Project",
-  },
-  {
-    id: 4,
-    title: "PPT Maker Web App",
-    description:
-      "Full stack presentation builder with frontend UI and backend slide creation logic.",
-    tech: ["JavaScript", "HTML", "CSS"],
-    images: { cover: "/projects/ai.png" },
-    github: "#",
-    live: "#",
-    featuredTag: "Frontend + Backend",
+    image: "/projects/erp.png",
+    featured: false,
+    featuredTag: "ERP System",
   },
 ];
 

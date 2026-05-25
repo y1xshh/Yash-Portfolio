@@ -17,18 +17,18 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <Card className="overflow-hidden">
         <div className="p-5 sm:p-6">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 h-44">
+          <div className="relative h-44 overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-80"
+              style={{ backgroundImage: `url(${project.image})` }}
+            />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(34,211,238,0.35),transparent_55%),radial-gradient(circle_at_70%_80%,rgba(217,70,239,0.25),transparent_55%)]" />
-            <div className="absolute inset-0 opacity-80">
-              <div className="absolute left-4 top-4 h-3 w-20 rounded-full bg-white/20" />
-              <div className="absolute left-4 top-12 h-3 w-40 rounded-full bg-white/10" />
-              <div className="absolute left-4 top-20 h-3 w-28 rounded-full bg-white/10" />
-              <div className="absolute bottom-4 left-4 right-4 flex gap-2">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-2 flex-1 rounded-full bg-white/10" />
-                ))}
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+            {project.featured ? (
+              <div className="absolute left-4 top-4 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-medium text-cyan-100">
+                Featured
               </div>
-            </div>
+            ) : null}
           </div>
 
           <div className="mt-5">
@@ -49,10 +49,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex gap-3">
-              <Button href={project.github} variant="secondary" className="flex-1">
-                <GitBranch className="h-4 w-4" />
-                GitHub
-              </Button>
+              {project.github ? (
+                <Button href={project.github} variant="secondary" className="flex-1">
+                  <GitBranch className="h-4 w-4" />
+                  GitHub
+                </Button>
+              ) : null}
               {project.live && (
                 <Button href={project.live} variant="ghost" className="flex-1">
                   <ExternalLink className="h-4 w-4" />

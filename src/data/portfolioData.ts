@@ -3,6 +3,7 @@ export { skills } from "./skills";
 export { experience } from "./experience";
 export { education } from "./education";
 export { socials } from "./socials";
+export { profile } from "./profile";
 
 // Back-compat exports (existing components still import from `portfolioData`)
 export { personal as portfolioProfile, aboutCards, aboutMetaCards } from "./personal";

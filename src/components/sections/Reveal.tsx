@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 
-import { fadeInUp } from "../../lib/motion";
+import { fadeUp } from "../../animations/variants";
 
 export function Reveal({
   children,
@@ -20,7 +20,7 @@ export function Reveal({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-10% 0px" }}
-      variants={fadeInUp}
+      variants={fadeUp}
       transition={{ delay }}
     >
       {children}
