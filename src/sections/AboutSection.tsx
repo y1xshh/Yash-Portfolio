@@ -7,55 +7,162 @@ import { aboutCards, aboutMetaCards } from "../data/portfolioData";
 import { Card } from "../components/ui/Card";
 import { SectionTitle } from "../components/ui/SectionTitle";
 import { Reveal } from "../components/sections/Reveal";
+import {
+  ambientPulse,
+  interactiveCard,
+  sectionReveal,
+  sectionStagger,
+} from "../lib/motion";
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-2xl">
-            <SectionTitle eyebrow="About" title="About Me" />
-            <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
-              As a Backend-Focused Full Stack Developer, I specialize in building scalable systems, clean APIs, and modern web applications with a focus on performance, security, and maintainability.
-            </p>
+    <motion.section
+      id="about"
+      variants={sectionReveal}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+      className="relative overflow-hidden py-24 sm:py-32"
+    >
+      {/* Ambient Background */}
+      <motion.div
+        variants={ambientPulse}
+        initial="initial"
+        animate="animate"
+        className="pointer-events-none absolute inset-0 opacity-30"
+      >
+        <div className="absolute left-1/3 top-24 h-72 w-72 rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[160px]" />
+      </motion.div>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              {aboutMetaCards.map((x, idx) => (
-                <Reveal key={x.label} delay={0.06 * idx}>
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-16 lg:grid-cols-[1.05fr_1fr] lg:items-start">
+          {/* LEFT SIDE */}
+          <motion.div
+            variants={sectionStagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <Reveal>
+              <SectionTitle
+                eyebrow="Identity"
+                title="Designing intelligent digital experiences."
+              />
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <p className="mt-6 max-w-xl text-base leading-[1.9] text-white/68 sm:text-lg">
+                I’m Yash Sen — a backend-focused full stack developer building
+                scalable systems, cinematic interfaces, and AI-native web
+                experiences that balance performance, clarity, and emotional
+                interaction design.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <p className="mt-5 max-w-xl text-sm leading-[1.9] text-white/45 sm:text-[15px]">
+                My work focuses on secure architecture, interaction systems,
+                motion-driven storytelling, and thoughtful user experiences that
+                feel calm, responsive, and intelligently crafted.
+              </p>
+            </Reveal>
+
+            {/* META GRID */}
+            <motion.div
+              variants={sectionStagger}
+              className="mt-10 grid gap-4 sm:grid-cols-2"
+            >
+              {aboutMetaCards.map((item) => (
+                <Reveal key={item.label}>
                   <motion.div
-                    whileHover={{ y: -3 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl"
+                    variants={interactiveCard}
+                    initial="rest"
+                    whileHover="hover"
+                    className="
+                      group
+                      relative
+                      overflow-hidden
+                      rounded-3xl
+                      border
+                      border-white/10
+                      bg-white/[0.03]
+                      p-5
+                      backdrop-blur-xl
+                      transition-colors
+                      duration-500
+                      hover:border-cyan-400/20
+                      hover:bg-white/[0.05]
+                    "
                   >
-                    <div className="text-xs uppercase tracking-[0.25em] text-white/50">
-                      {x.label}
-                    </div>
-                    <div className="mt-2 text-sm font-semibold text-white/90">
-                      {x.value}
+                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    <div className="relative z-10">
+                      <div className="text-[10px] uppercase tracking-[0.32em] text-white/38">
+                        {item.label}
+                      </div>
+
+                      <div className="mt-3 text-sm font-medium text-white/92 sm:text-[15px]">
+                        {item.value}
+                      </div>
                     </div>
                   </motion.div>
                 </Reveal>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          <div className="flex-1">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {aboutCards.map((c, idx) => (
-                <Reveal key={c.title} delay={0.05 * idx}>
-                  <Card className="h-full p-5 sm:p-6">
-                    <div className="text-white/90 font-semibold">{c.title}</div>
-                    <p className="mt-2 text-sm leading-relaxed text-white/65">
-                      {c.description}
-                    </p>
+          {/* RIGHT SIDE */}
+          <motion.div
+            variants={sectionStagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid gap-5 sm:grid-cols-2"
+          >
+            {aboutCards.map((card) => (
+              <Reveal key={card.title}>
+                <motion.div
+                  variants={interactiveCard}
+                  initial="rest"
+                  whileHover="hover"
+                  className="h-full"
+                >
+                  <Card
+                    className="
+                      group
+                      relative
+                      h-full
+                      overflow-hidden
+                      border-white/10
+                      bg-white/[0.03]
+                      p-6
+                      backdrop-blur-xl
+                      transition-all
+                      duration-500
+                      hover:border-cyan-400/20
+                      hover:bg-white/[0.045]
+                    "
+                  >
+                    {/* subtle glow */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/[0.03] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    <div className="relative z-10">
+                      <div className="text-base font-semibold tracking-tight text-white/92">
+                        {card.title}
+                      </div>
+
+                      <p className="mt-3 text-sm leading-[1.9] text-white/58">
+                        {card.description}
+                      </p>
+                    </div>
                   </Card>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+                </motion.div>
+              </Reveal>
+            ))}
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
-

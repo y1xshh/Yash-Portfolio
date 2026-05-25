@@ -5,16 +5,73 @@ export type SkillCategory = {
 
 export const skills: SkillCategory[] = [
   {
-    category: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    category: "Frontend Development",
+    items: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GSAP",
+      "HTML5",
+      "CSS3",
+    ],
   },
+
   {
-    category: "Backend",
-    items: ["Node.js", "Express", ".NET", "REST API"],
+    category: "Backend Development",
+    items: [
+      "Node.js",
+      "Express.js",
+      ".NET",
+      "REST APIs",
+      "JWT Authentication",
+      "API Integration",
+    ],
   },
+
   {
-    category: "Database",
-    items: ["MongoDB", "MySQL", "SQL Server"],
+    category: "Database & Storage",
+    items: [
+      "MongoDB",
+      "MySQL",
+      "SQL Server",
+      "Database Optimization",
+    ],
+  },
+
+  {
+    category: "Tools & Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "VS Code",
+      "Vercel",
+      "Netlify",
+    ],
+  },
+
+  {
+    category: "Core Concepts",
+    items: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "DBMS",
+      "System Design",
+      "Agile Workflow",
+    ],
+  },
+
+  {
+    category: "Currently Learning",
+    items: [
+      "Three.js",
+      "AI Integration",
+      "Prompt Engineering",
+      "Cinematic Web Animation",
+      "Scalable Architecture",
+    ],
   },
 ];
-

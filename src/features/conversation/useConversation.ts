@@ -25,6 +25,7 @@ type ConversationResult = {
   typingSpeed: number;
 
   startConversation: (payload?: StartConversationPayload) => void;
+  hoverPreview: (payload?: StartConversationPayload) => void;
   // For event-driven future updates (AI_THINKING, interruption, etc.)
   setAiState: React.Dispatch<React.SetStateAction<AiState>>;
   setListening: React.Dispatch<React.SetStateAction<boolean>>;
@@ -114,8 +115,8 @@ export function useConversation(): ConversationResult {
     return pipeline.subscribe((inFlight) => {
       if (!inFlight) return;
 
-      // We only currently consume "START" and "VOICE_START" in this domain.
-      if (inFlight.kind !== "START" && inFlight.kind !== "VOICE_START") return;
+      // We only currently consume start-like messages in this domain.
+      if (inFlight.kind !== "START" && inFlight.kind !== "VOICE_START" && inFlight.kind !== "HOVER_PREVIEW") return;
 
       publishAIEvent("AI_IDLE", {});
 
@@ -258,6 +259,18 @@ export function useConversation(): ConversationResult {
     [pipeline]
   );
 
+  const hoverPreview = React.useCallback(
+    (payload: StartConversationPayload = {}) => {
+      pipeline.enqueue({
+        type: "hover",
+        kind: "HOVER_PREVIEW",
+        payload,
+        priority: 1,
+      });
+    },
+    [pipeline]
+  );
+
   return {
     aiState,
     listening,
@@ -266,6 +279,7 @@ export function useConversation(): ConversationResult {
     captionText,
     typingSpeed,
     startConversation,
+    hoverPreview,
     setAiState,
     setListening,
   };

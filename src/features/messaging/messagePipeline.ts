@@ -91,11 +91,15 @@ export class MessagePipeline<TKind extends string> {
         isHover &&
         inflight.type !== "hover";
 
+      if (shouldNotInterrupt) {
+        return msg;
+      }
+
       const shouldCancel =
         this.options.interrupt.cancelOnNewHigherOrEqual &&
         msg.priority >= inflight.priority;
 
-      if (!shouldNotInterrupt && shouldCancel) {
+      if (shouldCancel) {
         this.state.inFlight = msg;
         this.emit();
         return msg;

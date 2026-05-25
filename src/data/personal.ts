@@ -61,7 +61,7 @@ export const aboutMetaCards: AboutMetaCard[] = [
   },
   {
     label: "Backend",
-    value: "Node.js, Express.js, REST APIs",
+    value: "Node.js, Express.js, REST APIs , Dotnet Core ",
   },
   {
     label: "Database",

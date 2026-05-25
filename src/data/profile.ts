@@ -2,7 +2,7 @@ export const profile = {
   name: "Yash Sen",
   title: "Backend Focused Full Stack Developer",
   location: "India",
-  email: "hello@yashsen.dev",
+  email: "Yashsen6699@gmail.com",
   resume: "/resume.pdf",
   available: true,
 };

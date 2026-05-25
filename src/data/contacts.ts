@@ -4,7 +4,7 @@ export type ContactInfo = {
 };
 
 export const contact: ContactInfo = {
-  email: "you@example.com",
-  phone: "+1 (555) 123-4567",
+  email: "yashseen6699@gmail.com",
+  phone: " +91 1234567890",
 };
 
